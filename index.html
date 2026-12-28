@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#07090e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Aura Farming Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Ambient background layers -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div id="bgGlow" class="bg-glow" aria-hidden="true"></div>
+    <div id="dangerVignette" class="danger-vignette" aria-hidden="true"></div>
+    <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen" class="screen screen-start active" aria-label="Start Screen">
+      <div class="start-top-bar">
+        <div id="startBestChip" class="best-chip hidden">
+          <span class="best-dot"></span>
+          <span>BEST PEAK</span>
+          <strong id="startBestValue">0</strong>
+        </div>
+        <button id="muteBtnStart" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="start-hero">
+        <div class="aura-emblem" aria-hidden="true">
+          <div class="emblem-ring ring-outer"></div>
+          <div class="emblem-ring ring-inner"></div>
+          <div class="emblem-core">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 6L38.2 25.8L58 32L38.2 38.2L32 58L25.8 38.2L6 32L25.8 25.8L32 6Z" fill="url(#auraStarGrad)" />
+              <circle cx="32" cy="32" r="5" fill="#07090e" />
+              <defs>
+                <linearGradient id="auraStarGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00ffaa" />
+                  <stop offset="1" stop-color="#00b8ff" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <p class="eyebrow">PUBLIC LIFE SURVIVAL</p>
+        <h1 class="game-title">
+          <span class="title-accent">AURA</span>
+          <span class="title-main">FARMING</span>
+          <span class="title-sub">SIMULATOR</span>
+        </h1>
+        <p class="start-tagline">
+          Protect your mysterious energy. One awkward wave and it's over.
+        </p>
+
+        <div class="start-legend" aria-label="Controls">
+          <div class="legend-pill legend-left">
+            <span class="legend-arrow">←</span>
+            <span>ABORT</span>
+          </div>
+          <span class="legend-divider">SWIPE</span>
+          <div class="legend-pill legend-right">
+            <span>FARM IT</span>
+            <span class="legend-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-footer">
+        <button id="startBtn" class="btn-primary" type="button">
+          <span>START FARMING</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <p class="start-footnote">Drop below -500 Aura or freeze 3 times = cooked.</p>
+      </div>
+    </section>
+
+    <!-- ============ PLAYING SCREEN ============ -->
+    <section id="playScreen" class="screen screen-play" aria-label="Gameplay Screen">
+      <header class="hud">
+        <div class="hud-top-row">
+          <div id="strikesBar" class="strikes-bar" aria-label="Lives remaining">
+            <span class="strike-orb active" data-index="0"></span>
+            <span class="strike-orb active" data-index="1"></span>
+            <span class="strike-orb active" data-index="2"></span>
+          </div>
+
+          <div class="hud-right-tools">
+            <div class="mini-stat" title="Peak Aura">
+              <span class="mini-stat-label">PEAK</span>
+              <span id="peakHudValue" class="mini-stat-value">0</span>
+            </div>
+            <button id="muteBtnPlay" class="icon-btn icon-btn-sm" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="aura-display">
+          <div class="aura-label-row">
+            <span class="aura-label">AURA</span>
+            <span id="streakBadge" class="streak-badge hidden">🔥 0</span>
+          </div>
+          <div id="auraValue" class="aura-value">0</div>
+          <div id="dangerMeter" class="danger-meter hidden" aria-hidden="true">
+            <div id="dangerMeterFill" class="danger-meter-fill"></div>
+            <span class="danger-meter-text">FLOOR -500</span>
+          </div>
+        </div>
+
+        <div class="timer-section">
+          <div class="timer-meta">
+            <span id="cardCounter">CARD 1</span>
+            <span id="speedBadge">3.5s</span>
+          </div>
+          <div class="timer-track">
+            <div id="timerFill" class="timer-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="arena">
+        <!-- Side tutorial hints -->
+        <div id="hintLeft" class="edge-hint edge-hint-left" aria-hidden="true">
+          <span>‹</span>
+        </div>
+        <div id="hintRight" class="edge-hint edge-hint-right" aria-hidden="true">
+          <span>›</span>
+        </div>
+
+        <!-- Last action micro-toast -->
+        <div id="quipToast" class="quip-toast" aria-live="polite"></div>
+
+        <!-- Card deck -->
+        <div id="cardDeck" class="card-deck">
+          <!-- Back card preview -->
+          <div id="nextCard" class="scenario-card card-back" aria-hidden="true">
+            <div class="card-top">
+              <span id="nextCategory" class="card-category">SOCIAL</span>
+            </div>
+            <div class="card-body">
+              <div class="card-visual">
+                <span id="nextEmoji" class="card-emoji">✨</span>
+              </div>
+              <p id="nextPrompt" class="card-prompt">Loading next test...</p>
+            </div>
+            <div class="card-choices">
+              <div class="choice-chip choice-abort">
+                <span class="choice-dir">← ABORT</span>
+                <span id="nextAbortLabel" class="choice-text">Bail</span>
+              </div>
+              <div class="choice-chip choice-farm">
+                <span class="choice-dir">FARM IT →</span>
+                <span id="nextFarmLabel" class="choice-text">Lock in</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active draggable card -->
+          <div id="activeCard" class="scenario-card card-active" role="region" aria-live="polite" aria-label="Scenario card">
+            <div id="stampFarm" class="card-stamp stamp-farm" aria-hidden="true">FARM IT</div>
+            <div id="stampAbort" class="card-stamp stamp-abort" aria-hidden="true">ABORT</div>
+
+            <div class="card-top">
+              <span id="cardCategory" class="card-category">SOCIAL</span>
+              <span id="cardIndexTag" class="card-tag">#01</span>
+            </div>
+
+            <div class="card-body">
+              <div id="cardVisual" class="card-visual">
+                <span id="cardEmoji" class="card-emoji">👋</span>
+              </div>
+              <p id="cardPrompt" class="card-prompt">Someone waves — it wasn't for you.</p>
+            </div>
+
+            <div class="card-choices">
+              <div class="choice-chip choice-abort">
+                <span class="choice-dir">← ABORT</span>
+                <span id="cardAbortLabel" class="choice-text">Smooth hair</span>
+              </div>
+              <div class="choice-chip choice-farm">
+                <span class="choice-dir">FARM IT →</span>
+                <span id="cardFarmLabel" class="choice-text">Wave back</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="controls">
+        <button id="abortBtn" class="action-btn btn-abort" type="button" aria-label="Abort action (swipe left)">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <strong>ABORT</strong>
+            <small>Swipe left</small>
+          </span>
+        </button>
+
+        <button id="farmBtn" class="action-btn btn-farm" type="button" aria-label="Farm it (swipe right)">
+          <span class="btn-text">
+            <strong>FARM IT</strong>
+            <small>Swipe right</small>
+          </span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ============ GAME OVER SCREEN ============ -->
+    <section id="gameOverScreen" class="screen screen-gameover" aria-label="Game Over Screen">
+      <div class="gameover-card">
+        <div id="gameoverReason" class="gameover-reason">AURA COLLAPSED</div>
+
+        <div id="rankBadge" class="rank-badge" aria-hidden="true">
+          <span id="rankEmoji" class="rank-emoji">💀</span>
+        </div>
+
+        <p class="rank-eyebrow">YOUR FINAL RANK</p>
+        <h2 id="rankTitle" class="rank-title">Cooked NPC</h2>
+        <p id="rankSub" class="rank-sub">Even the automatic doors hesitated for you.</p>
+
+        <div class="peak-panel">
+          <div class="peak-panel-head">
+            <span class="peak-panel-label">PEAK AURA</span>
+            <span id="newBestBadge" class="new-best-badge hidden">NEW BEST</span>
+          </div>
+          <div id="peakFinalValue" class="peak-final-value">0</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num" id="statCleared">0</span>
+            <span class="stat-label">Cards</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statMaxStreak">0</span>
+            <span class="stat-label">Max Streak</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="statBestEver">0</span>
+            <span class="stat-label">Best Ever</span>
+          </div>
+        </div>
+
+        <div id="highlightBox" class="highlight-box hidden">
+          <span id="highlightLabel" class="highlight-label">BIGGEST FUMBLE</span>
+          <p id="highlightText" class="highlight-text"></p>
+        </div>
+
+        <div class="gameover-actions">
+          <button id="playAgainBtn" class="btn-primary" type="button">
+            <span>PLAY AGAIN</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <button id="homeBtn" class="btn-ghost" type="button">Back to Title</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
